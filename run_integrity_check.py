@@ -65,7 +65,25 @@ def main():
 
     print(f"[4/4] Writing reports to: {args.output_dir}")
     write_reports(reports, warnings, args.output_dir)
-    print(f"Done! Evaluated {len(reports)} readable files ({len(warnings)} warnings).")
+
+    print("\n--- Integrity Summary ---")
+    for r in reports:
+        s = r["scores"]
+        print(
+            f"  {r['document_id']:<30} | Risk: {r['total_integrity_risk']:<6} | "
+            f"Peer: {s['peer_similarity_percentage']:>5.1f}% | "
+            f"Ext: {s['external_similarity_percentage']:>5.1f}% | "
+            f"AI: {s['ai_generated_probability']:>5.1f}%"
+        )
+    if warnings:
+        print("\nSkipped / Degraded Files:")
+        for w in warnings:
+            print(f"  - {w['file']}: {w['warning']}")
+
+    print(
+        f"\nDone! Evaluated {len(reports)} readable files ({len(warnings)} warnings). "
+        f"Full JSON/MD reports saved in: {args.output_dir}/summary_matrix.md"
+    )
 
 
 if __name__ == "__main__":
