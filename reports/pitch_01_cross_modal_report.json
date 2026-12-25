@@ -1,0 +1,29 @@
+{
+  "document_id": "pitch_01_cross_modal.mp4",
+  "total_integrity_risk": "HIGH",
+  "scores": {
+    "peer_similarity_percentage": 100.0,
+    "external_similarity_percentage": 0.0,
+    "ai_generated_probability": 3.2
+  },
+  "peer_matches": [],
+  "multimodal_matches": [
+    {
+      "matched_file": "sub_01_original_supply.pdf",
+      "similarity_score": 0.82,
+      "query_passage": "Hello judges! Welcome to our Regional Agricultural Logistics Pitch. Gold chain battery sensors monitor cargo temperature every 30 seconds in alert warehouse. Supervisors before perishable inventory spoils during long-haul highway transit. By combining real-time cellular alerts with solar powered refrigeration units, small co-operatives can cut spoilage by half within one year.",
+      "matched_passage": "2. Cold-Chain Monitoring Analysis Cold-chain battery sensors monitor cargo temperature every thirty seconds and alert warehouse supervisors before perishable inventory spoils during long-haul highway transit. Local farmers gain direct market access and reduce post-harvest spoilage across rural distribution corridors.",
+      "location": {
+        "query_timestamp": "00:00:00 - 00:00:29",
+        "matched_page": 2
+      }
+    }
+  ],
+  "external_matches": [],
+  "ai_signal_breakdown": {
+    "stylometry": 21.1,
+    "roberta": 0.0,
+    "perplexity": 0.0
+  },
+  "explanations": "Cross-modal overlap detected with sub_01_original_supply.pdf."
+}

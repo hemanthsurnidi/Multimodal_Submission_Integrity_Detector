@@ -1,0 +1,18 @@
+{
+  "document_id": "sub_03_ai_generated.pdf",
+  "total_integrity_risk": "LOW",
+  "scores": {
+    "peer_similarity_percentage": 0.0,
+    "external_similarity_percentage": 0.0,
+    "ai_generated_probability": 24.5
+  },
+  "peer_matches": [],
+  "multimodal_matches": [],
+  "external_matches": [],
+  "ai_signal_breakdown": {
+    "stylometry": 31.2,
+    "roberta": 3.6,
+    "perplexity": 51.6
+  },
+  "explanations": "No significant peer, external, or AI-generation overlap detected."
+}

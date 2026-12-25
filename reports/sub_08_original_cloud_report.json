@@ -1,0 +1,18 @@
+{
+  "document_id": "sub_08_original_cloud.docx",
+  "total_integrity_risk": "LOW",
+  "scores": {
+    "peer_similarity_percentage": 0.0,
+    "external_similarity_percentage": 0.0,
+    "ai_generated_probability": 7.1
+  },
+  "peer_matches": [],
+  "multimodal_matches": [],
+  "external_matches": [],
+  "ai_signal_breakdown": {
+    "stylometry": 47.1,
+    "roberta": 0.1,
+    "perplexity": 0.0
+  },
+  "explanations": "Discounted 1 shared template/prompt chunk(s)."
+}

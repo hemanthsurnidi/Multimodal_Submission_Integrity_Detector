@@ -1,0 +1,18 @@
+{
+  "document_id": "pitch_02_original.mp4",
+  "total_integrity_risk": "LOW",
+  "scores": {
+    "peer_similarity_percentage": 0.0,
+    "external_similarity_percentage": 0.0,
+    "ai_generated_probability": 3.4
+  },
+  "peer_matches": [],
+  "multimodal_matches": [],
+  "external_matches": [],
+  "ai_signal_breakdown": {
+    "stylometry": 22.4,
+    "roberta": 0.0,
+    "perplexity": 0.0
+  },
+  "explanations": "No significant peer, external, or AI-generation overlap detected."
+}

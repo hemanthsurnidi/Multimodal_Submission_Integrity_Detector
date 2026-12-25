@@ -1,0 +1,29 @@
+{
+  "document_id": "sub_06_source.docx",
+  "total_integrity_risk": "HIGH",
+  "scores": {
+    "peer_similarity_percentage": 100.0,
+    "external_similarity_percentage": 0.0,
+    "ai_generated_probability": 5.1
+  },
+  "peer_matches": [
+    {
+      "matched_file": "sub_02_exact_copy.pdf",
+      "similarity_score": 0.8,
+      "query_passage": "Our regional logistics expansion replaces legacy manual dispatch with automated route optimization and cold-chain telemetry. By consolidating three underutilized hubs into one automated cross-docking facility, fleet idle time drops by twenty-eight percent and on-time delivery rises above ninety-six percent across rural corridors.",
+      "matched_passage": "Logistics Hub Consolidation Proposal Case Competition Submission | Academic Integrity Evaluation 1. Executive Summary Our regional logistics expansion replaces legacy manual dispatch with automated route optimization and cold-chain telemetry. By consolidating three underutilized hubs into one automated cross-docking facility, fleet idle time drops by twenty-eight percent and on-time delivery rises above ninety-six percent across rural corridors.",
+      "location": {
+        "query_page": 1,
+        "matched_page": 1
+      }
+    }
+  ],
+  "multimodal_matches": [],
+  "external_matches": [],
+  "ai_signal_breakdown": {
+    "stylometry": 34.0,
+    "roberta": 0.1,
+    "perplexity": 0.0
+  },
+  "explanations": "Internal peer similarity of 100.0% matched with sub_02_exact_copy.pdf."
+}

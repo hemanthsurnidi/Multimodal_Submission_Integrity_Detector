@@ -1,0 +1,91 @@
+{
+  "description": "Synthetic 13-file multimodal ground-truth dataset",
+  "files": [
+    {
+      "file": "sub_01_original_supply.pdf",
+      "ground_truth_plagiarized": true,
+      "type": "cross_modal_source",
+      "paired_with": [
+        "pitch_01_cross_modal.mp4"
+      ],
+      "notes": "Contains shared prompt on page 1 + spoken passage on page 2"
+    },
+    {
+      "file": "sub_02_exact_copy.pdf",
+      "ground_truth_plagiarized": true,
+      "type": "exact_copy",
+      "paired_with": [
+        "sub_06_source.docx"
+      ]
+    },
+    {
+      "file": "sub_03_ai_generated.pdf",
+      "ground_truth_plagiarized": false,
+      "ground_truth_ai": true,
+      "type": "llm_generated"
+    },
+    {
+      "file": "sub_04_external_wiki.pdf",
+      "ground_truth_plagiarized": true,
+      "type": "external_copy",
+      "paired_with": [
+        "reference_corpus/supply_chain_integration.txt"
+      ]
+    },
+    {
+      "file": "sub_05_corrupted_empty.pdf",
+      "ground_truth_plagiarized": false,
+      "type": "degraded_empty"
+    },
+    {
+      "file": "sub_06_source.docx",
+      "ground_truth_plagiarized": true,
+      "type": "peer_source",
+      "paired_with": [
+        "sub_02_exact_copy.pdf",
+        "sub_07_paraphrased.docx"
+      ]
+    },
+    {
+      "file": "sub_07_paraphrased.docx",
+      "ground_truth_plagiarized": true,
+      "type": "paraphrased",
+      "paired_with": [
+        "sub_06_source.docx"
+      ]
+    },
+    {
+      "file": "sub_08_original_cloud.docx",
+      "ground_truth_plagiarized": false,
+      "type": "original_with_shared_prompt"
+    },
+    {
+      "file": "sub_09_original_energy.docx",
+      "ground_truth_plagiarized": false,
+      "type": "original_with_shared_prompt"
+    },
+    {
+      "file": "sub_10_original_fintech.docx",
+      "ground_truth_plagiarized": false,
+      "type": "original_with_shared_prompt"
+    },
+    {
+      "file": "pitch_01_cross_modal.mp4",
+      "ground_truth_plagiarized": true,
+      "type": "cross_modal_mp4_pdf",
+      "paired_with": [
+        "sub_01_original_supply.pdf"
+      ]
+    },
+    {
+      "file": "pitch_02_original.mp4",
+      "ground_truth_plagiarized": false,
+      "type": "original_mp4"
+    },
+    {
+      "file": "pitch_03_silent.mp4",
+      "ground_truth_plagiarized": false,
+      "type": "degraded_silent_mp4"
+    }
+  ]
+}

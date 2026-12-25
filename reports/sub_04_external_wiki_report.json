@@ -1,0 +1,29 @@
+{
+  "document_id": "sub_04_external_wiki.pdf",
+  "total_integrity_risk": "HIGH",
+  "scores": {
+    "peer_similarity_percentage": 0.0,
+    "external_similarity_percentage": 100.0,
+    "ai_generated_probability": 5.9
+  },
+  "peer_matches": [],
+  "multimodal_matches": [],
+  "external_matches": [
+    {
+      "source": "supply_chain_integration.txt",
+      "similarity_score": 0.89,
+      "query_passage": "Vertical Integration in Supply Chains Case Competition Submission | Academic Integrity Evaluation 1. Literature Summary Vertical integration in supply chain management occurs when a firm owns or controls multiple stages of its production and distribution process. By acquiring upstream suppliers or downstream distributors, organizations reduce transaction costs and secure critical raw materials.",
+      "matched_passage": "Vertical integration in supply chain management occurs when a firm owns or controls multiple stages of its production and distribution process. By acquiring upstream suppliers or downstream distributors, organizations reduce transaction costs, secure critical raw materials, and improve coordination across logistics networks. However, excessive vertical integration can reduce strategic flexibility and increase capital expenditure risks during demand downturns.",
+      "location": {
+        "query_page": 1,
+        "query_timestamp": null
+      }
+    }
+  ],
+  "ai_signal_breakdown": {
+    "stylometry": 38.8,
+    "roberta": 0.1,
+    "perplexity": 0.0
+  },
+  "explanations": "External similarity of 100.0% matched against supply_chain_integration.txt."
+}

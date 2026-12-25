@@ -1,0 +1,114 @@
+{
+  "total_documents_evaluated": 11,
+  "skipped_or_warned_files": [
+    {
+      "file": "pitch_03_silent.mp4",
+      "warning": "MP4 has no audio track"
+    },
+    {
+      "file": "sub_05_corrupted_empty.pdf",
+      "warning": "Empty PDF file (0 bytes)"
+    }
+  ],
+  "results": [
+    {
+      "document_id": "pitch_01_cross_modal.mp4",
+      "risk": "HIGH",
+      "peer_similarity_percentage": 100.0,
+      "external_similarity_percentage": 0.0,
+      "ai_generated_probability": 3.2,
+      "peer_match_count": 0,
+      "multimodal_match_count": 1
+    },
+    {
+      "document_id": "pitch_02_original.mp4",
+      "risk": "LOW",
+      "peer_similarity_percentage": 0.0,
+      "external_similarity_percentage": 0.0,
+      "ai_generated_probability": 3.4,
+      "peer_match_count": 0,
+      "multimodal_match_count": 0
+    },
+    {
+      "document_id": "sub_01_original_supply.pdf",
+      "risk": "HIGH",
+      "peer_similarity_percentage": 100.0,
+      "external_similarity_percentage": 0.0,
+      "ai_generated_probability": 5.7,
+      "peer_match_count": 0,
+      "multimodal_match_count": 1
+    },
+    {
+      "document_id": "sub_02_exact_copy.pdf",
+      "risk": "HIGH",
+      "peer_similarity_percentage": 100.0,
+      "external_similarity_percentage": 0.0,
+      "ai_generated_probability": 4.3,
+      "peer_match_count": 1,
+      "multimodal_match_count": 0
+    },
+    {
+      "document_id": "sub_03_ai_generated.pdf",
+      "risk": "LOW",
+      "peer_similarity_percentage": 0.0,
+      "external_similarity_percentage": 0.0,
+      "ai_generated_probability": 24.5,
+      "peer_match_count": 0,
+      "multimodal_match_count": 0
+    },
+    {
+      "document_id": "sub_04_external_wiki.pdf",
+      "risk": "HIGH",
+      "peer_similarity_percentage": 0.0,
+      "external_similarity_percentage": 100.0,
+      "ai_generated_probability": 5.9,
+      "peer_match_count": 0,
+      "multimodal_match_count": 0
+    },
+    {
+      "document_id": "sub_06_source.docx",
+      "risk": "HIGH",
+      "peer_similarity_percentage": 100.0,
+      "external_similarity_percentage": 0.0,
+      "ai_generated_probability": 5.1,
+      "peer_match_count": 1,
+      "multimodal_match_count": 0
+    },
+    {
+      "document_id": "sub_07_paraphrased.docx",
+      "risk": "HIGH",
+      "peer_similarity_percentage": 100.0,
+      "external_similarity_percentage": 0.0,
+      "ai_generated_probability": 5.8,
+      "peer_match_count": 1,
+      "multimodal_match_count": 0
+    },
+    {
+      "document_id": "sub_08_original_cloud.docx",
+      "risk": "LOW",
+      "peer_similarity_percentage": 0.0,
+      "external_similarity_percentage": 0.0,
+      "ai_generated_probability": 7.1,
+      "peer_match_count": 0,
+      "multimodal_match_count": 0
+    },
+    {
+      "document_id": "sub_09_original_energy.docx",
+      "risk": "LOW",
+      "peer_similarity_percentage": 0.0,
+      "external_similarity_percentage": 0.0,
+      "ai_generated_probability": 7.0,
+      "peer_match_count": 0,
+      "multimodal_match_count": 0
+    },
+    {
+      "document_id": "sub_10_original_fintech.docx",
+      "risk": "LOW",
+      "peer_similarity_percentage": 0.0,
+      "external_similarity_percentage": 0.0,
+      "ai_generated_probability": 7.1,
+      "peer_match_count": 0,
+      "multimodal_match_count": 0
+    }
+  ]
+}

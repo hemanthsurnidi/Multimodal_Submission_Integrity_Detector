@@ -1,0 +1,1 @@
+Renewable energy microgrids combine solar photovoltaic arrays, battery energy storage systems, and smart inverters to deliver resilient local power. During grid outages, microgrids can island themselves from the main utility network and continue supplying critical facilities such as hospitals and data centers.

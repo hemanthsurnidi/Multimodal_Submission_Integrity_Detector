@@ -1,0 +1,1 @@
+Distributed cloud computing architectures rely on horizontal scaling, load balancing, and asynchronous message queues to handle bursts in concurrent user traffic. By decoupling ingestion from compute-heavy inference tasks, systems prevent single points of failure and maintain predictable tail latency under heavy load.
