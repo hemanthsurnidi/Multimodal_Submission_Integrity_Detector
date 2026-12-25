@@ -4,6 +4,15 @@ A Python command-line tool that checks student/competition submissions in **PDF*
 
 ---
 
+## Key Engineering Highlights
+
+- **Tested Every Step Separately (`tests/`):** Instead of only testing at the end, each part of the pipeline has its own automated unit tests (`test_task1_extractors.py`, `test_task2_indexer.py`, `test_task3_signals.py`). All 8 tests verify text cleaning, chunk overlap, paraphrased matching, self-match exclusion, shared-prompt filtering, external matching, and safe handling of 0-byte/broken files.
+- **3-Signal AI-Detection Ensemble:** A single AI detector can be fooled if someone asks an LLM to "write casually like a human." To handle this better, we combine three different checks—a RoBERTa AI classifier (50%), `distilgpt2` word predictability/perplexity (35%), and sentence-length variation/burstiness (15%, which also acts as an automatic offline fallback).
+- **Real-World Threshold Calibration:** Testing on paraphrased sentences showed that `all-MiniLM-L6-v2` gives ~`0.67` cosine similarity when words are swapped with synonyms, while unrelated topics score below `0.25`. We tuned the match cutoff to `0.65` and the shared-prompt filter to `0.75` based on these actual measurements.
+- **Zero-Setup Video Audio Extraction:** Instead of forcing reviewers to install `ffmpeg` manually on their computer, we decode `.mp4` audio directly in Python using `av` (PyAV) and pass it straight to `faster-whisper`, so the project works out of the box on any machine.
+
+---
+
 ## Quick Setup & Run
 
 Run these commands to clone, set up, and run the tool on the 13 sample files:
