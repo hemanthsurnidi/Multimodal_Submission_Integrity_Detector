@@ -1,72 +1,90 @@
-# Multimodal Submission Integrity & Plagiarism Detection Engine
+# Multimodal Submission Integrity & Plagiarism Detector
 
-An end-to-end Python CLI pipeline that ingests **PDF**, **DOCX**, and **MP4** submissions, normalizes and chunks their text with page/timestamp metadata, detects internal peer-to-peer copying (including cross-modal video-to-text and paraphrased matches), estimates external plagiarism and AI-generated content likelihood, and generates human-verifiable `.json` and `.md` audit reports.
+A Python command-line tool that checks student/competition submissions in **PDF**, **DOCX**, and **MP4** (video) formats. It finds copying between students (even across video and text, or when words are paraphrased), checks against external articles, estimates if text was written by AI, and creates easy-to-read `.json` and `.md` reports with exact page numbers and video timestamps.
 
 ---
 
-## Single-Command Setup & Run
+## Quick Setup & Run
+
+Run these commands to clone, set up, and run the tool on the 13 sample files:
 
 ```bash
-# 1. Create and activate virtual environment
+git clone https://github.com/hemanthsurnidi/Multimodal_Submission_Integrity_Detector.git
+cd Multimodal_Submission_Integrity_Detector
 python -m venv .venv
-.venv\Scripts\activate        # Windows
-# source .venv/bin/activate   # macOS/Linux
-
-# 2. Install dependencies
+.venv\Scripts\activate        # On Mac/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-
-# 3. Run the pipeline over the sample dataset
 python run_integrity_check.py --input_dir ./sample_submissions --output_dir ./reports
 ```
 
-Run unit tests:
+To run the unit tests:
 ```bash
 python -m unittest discover -s tests -v
 ```
 
 ---
 
-## Architecture & Methodology
+## Project Structure
 
-1. **Multimodal Ingestion (`src/extractors.py`):**
-   - `.pdf`: Page-by-page extraction via `pypdf`, preserving exact page numbers.
-   - `.docx`: Paragraph & table extraction via `python-docx` with estimated page offsets.
-   - `.mp4`: Audio decoding via `av` (PyAV) + CPU transcription via `faster-whisper` (`tiny`), preserving `HH:MM:SS - HH:MM:SS` timestamps.
-   - Text is cleaned and split into overlapping ~200-word chunks (40-word overlap). Empty, silent, or corrupted files log a warning and are skipped without crashing.
-2. **Vector Indexing & Peer Similarity (`src/indexer.py`):**
-   - Embeds chunks into normalized 384-dim vectors using `sentence-transformers/all-MiniLM-L6-v2` and indexes them in `faiss.IndexFlatIP` (exact cosine similarity).
-   - **Boilerplate Discounting:** Chunks appearing at `>= 0.82` similarity across `>= 3` (or `>= 30%`) of submissions are flagged as shared exam prompts and excluded.
-   - **Self-Match Exclusion:** Matches from the same `doc_id` are excluded; cross-format video/text matches are routed to `multimodal_matches`.
-3. **Multi-Signal Integrity (`src/signals.py`):**
-   - **AI Detection Ensemble:** Weighted combination of `Hello-SimpleAI/chatgpt-detector-roberta` (50%), `distilgpt2` perplexity (35%), and sentence-length burstiness / type-token ratio stylometry (15%, also serving as an offline fallback).
-   - **External Plagiarism:** Compares submissions against `reference_corpus/` plus live Wikipedia API snippets (with silent offline fallback).
-4. **Explainable Reporting (`src/reporter.py`):**
-   - Outputs `<doc>_report.json`, `<doc>_report.md`, and batch `summary_matrix.md` / `summary_matrix.json`.
+- `src/extractors.py` — Reads `.pdf`, `.docx`, and `.mp4` files, cleans up page headers/extra spaces, and splits text into ~200-word overlapping chunks. Skips empty or broken files safely without crashing.
+- `src/indexer.py` — Turns text chunks into number lists (embeddings) using `all-MiniLM-L6-v2` and stores them in FAISS to find similar passages across different files (ignoring self-matches and shared exam prompts).
+- `src/signals.py` — Estimates AI-generated probability (combining RoBERTa, `distilgpt2` perplexity, and sentence-length variation) and checks external copying against `reference_corpus/` + Wikipedia.
+- `src/reporter.py` — Generates one `.json` report and one `.md` report per file, plus a `summary_matrix.md` / `summary_matrix.json` for the whole batch.
+- `run_integrity_check.py` — Main CLI script that runs all 4 steps from one command.
 
 ---
 
-## Task 5: 10,000-Document Scaling Architecture Brief
+## How It Works (Methodology)
 
-To scale this prototype from 15 submissions to **10,000 concurrent submissions** (~50,000–150,000 chunks, assuming ~20% include short MP4 pitches):
+1. **Read & Split (`extractors.py`):**
+   - PDFs are read page by page (`pypdf`) so every chunk keeps its exact page number.
+   - Word docs are read paragraph by paragraph (`python-docx`) with estimated page numbers.
+   - MP4 videos have their audio extracted with `av` and converted to text with `faster-whisper` (`tiny`), keeping exact `HH:MM:SS - HH:MM:SS` timestamps.
+   - Text is split into 200-word chunks with a 40-word overlap so sentences at chunk edges are not cut in half.
+2. **Compare Meaning (`indexer.py`):**
+   - Uses `all-MiniLM-L6-v2` so two passages with the same meaning (even with different words) get similar vectors.
+   - Uses FAISS (`IndexFlatIP`) to compare every chunk against all other files (never matching a file to itself).
+   - If a chunk appears almost identically across 3+ files (at least 30% of the batch), it is treated as a shared exam prompt and ignored.
+3. **AI & External Checks (`signals.py`):**
+   - Combines 3 signals for AI detection: a RoBERTa AI detector (50%), `distilgpt2` word predictability (35%), and sentence-length variation (15%, which also works offline as a fallback).
+   - Checks external copying against local articles in `reference_corpus/` and live Wikipedia search (falling back to local files if offline).
+4. **Reports (`reporter.py`):**
+   - Outputs `<filename>_report.json` (matching the assessment schema) and `<filename>_report.md` with quoted passages, page numbers, and video timestamps.
 
-1. **Asynchronous Ingestion & Compute Separation:**
-   - Decouple upload from processing using a message queue (**Celery + Redis** or **Kafka/SQS**).
-   - Route `.pdf`/`.docx` parsing to **CPU workers** (cheap, horizontally scalable).
-   - Route `.mp4` Whisper transcription and transformer inference (`all-MiniLM-L6-v2`, RoBERTa, `distilgpt2`) to **batched GPU workers** (e.g., NVIDIA T4/L4 with `ctranslate2` `float16` and dynamic batching) to cut transcription/embedding latency by 10–20×.
-2. **Vector Database & Indexing Strategy (`HNSW` vs. `Flat`):**
-   - At 150,000 chunks, brute-force `IndexFlatIP` becomes a latency bottleneck for all-pairs comparison.
-   - Switch to **HNSW (`faiss.IndexHNSWFlat` or Qdrant/Milvus)** with `M=32, efConstruction=200`. HNSW provides $O(\log N)$ approximate nearest-neighbor lookup with >98% recall, keeping per-query search under a few milliseconds.
-   - Persist embeddings and chunk metadata in a managed vector DB (Qdrant/pgvector) partitioned by `competition_id` so incremental submissions don't re-index the entire corpus.
-3. **Cost, Throughput & Latency Bottlenecks:**
-   - **Primary Bottleneck:** MP4 audio decoding + ASR transcription (~70–80% of compute cost). Mitigate with Voice Activity Detection (`vad_filter=True`), capping video duration, and caching transcripts by file SHA-256 hash.
-   - **External API Rate Limits:** Replace live Wikipedia lookups with a pre-indexed local/Redis-cached snapshot of reference corpora and rate-limited async workers.
+---
+
+## Evaluation Summary
+
+We tested the pipeline on 13 synthetic files in `sample_submissions/` (5 PDFs, 5 DOCX, 3 MP4s — ground truth in `sample_submissions/dataset_manifest.json`):
+
+- **Plagiarism & Cross-Modal Detection:** Caught **6 out of 6** copied/paraphrased/video-matched files (**100% precision, 100% recall**).
+- **Shared Exam Prompt Handling:** **0 false positives** across the original answers that shared the same prompt header.
+- **Broken/Empty Files:** Safely skipped the 0-byte PDF (`sub_05_corrupted_empty.pdf`) and silent video (`pitch_03_silent.mp4`) with clear warnings.
+- **AI Detection Note:** The short AI-generated essay (`sub_03_ai_generated.pdf`) scored 24.5% AI probability (highest among non-copied docs, but below our 45% flag cutoff). See [EVALUATION.md](EVALUATION.md) for the full confusion matrix and failure analysis.
+
+---
+
+## Scaling to 10,000 Documents in Production
+
+To handle 10,000 concurrent submissions (~50,000–150,000 chunks) in production:
+
+1. **Queues & CPU vs. GPU Workers:**
+   - Put uploaded files into a job queue (like **Redis + Celery** or **AWS SQS**) instead of processing one by one.
+   - Run cheap **CPU workers** to read PDFs and Word docs.
+   - Run **GPU workers** (e.g., NVIDIA T4/L4) for Whisper video transcription and AI/embedding models, batching multiple chunks together to make them 10–20× faster.
+2. **Vector Database (`HNSW` vs. `Flat`):**
+   - Our prototype uses `faiss.IndexFlatIP` (exact comparison), which is great for 15–1,000 files but gets slow at 150,000+ chunks.
+   - In production, switch to **HNSW** (`faiss.IndexHNSWFlat` or a vector database like **Qdrant** / **pgvector**), which finds nearest matches in milliseconds with ~98%+ accuracy, and store each competition in its own partition so new uploads don't re-index old ones.
+3. **Biggest Bottlenecks (Cost & Speed):**
+   - **Video transcription (Whisper)** takes ~70–80% of the compute time and cost. We can speed this up by skipping silent parts (`vad_filter=True`), limiting video length, and caching transcripts by file hash so duplicate uploads aren't transcribed twice.
+   - **External web checks** should query a local cached article index instead of live web requests to avoid rate limits.
 
 ---
 
 ## Assumptions
-- **DOCX Page Numbers:** `.docx` files do not store fixed page breaks; pages are estimated at ~300 words per page.
-- **Cosine Threshold (`0.65`):** Calibrated empirically so heavily paraphrased passages are flagged while unrelated content remains at 0%.
-- **Boilerplate Detection:** Activated when a batch has ≥4 documents and a chunk appears in ≥30% (min 3) of documents at ≥0.82 similarity.
+- **DOCX Page Numbers:** Word files don't store fixed page breaks, so pages are estimated at ~300 words per page.
+- **Similarity Cutoff (`0.65`):** Chosen after testing showed heavily paraphrased sentences score around `0.67` while unrelated sentences score below `0.25`.
+- **Shared Prompt Filter:** Activated when a batch has at least 4 files and a chunk repeats across ≥30% (min 3) of them at ≥0.75 similarity.
 
 ## AI Coding Assistant Disclosure
-An AI coding assistant (Antigravity / Gemini) was used to accelerate boilerplate scaffolding, test generation, and debugging. All architectural decisions, thresholds, and module designs were reviewed, tested, and verified end-to-end.
+An AI coding assistant (Antigravity / Gemini) was used to help write boilerplate code, generate synthetic test files, and debug issues. All design choices, thresholds, and test results were reviewed and verified end-to-end.
